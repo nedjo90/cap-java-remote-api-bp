@@ -1,0 +1,43 @@
+### Variables
+@baseUrl = http://localhost:8080
+@auth = Basic YWxpY2U6
+
+### ─────────────────────────────────────
+### SERVICE EXTERNE — BusinessPartnerService
+### ─────────────────────────────────────
+
+### Metadata
+GET {{baseUrl}}/odata/v4/BusinessPartnerService/$metadata
+Authorization: {{auth}}
+
+###
+
+### Liste des Business Partners (service externe S/4HANA)
+GET {{baseUrl}}/odata/v4/BusinessPartnerService/BusinessPartner
+Authorization: {{auth}}
+
+###
+
+### Business Partner par clé
+GET {{baseUrl}}/odata/v4/BusinessPartnerService/BusinessPartner('1000001')
+Authorization: {{auth}}
+
+### ─────────────────────────────────────
+### SERVICE LOCAL — ReplicatBusinessPartner
+### ─────────────────────────────────────
+
+### Metadata
+GET {{baseUrl}}/odata/v4/ReplicatBusinessPartner/$metadata
+Authorization: {{auth}}
+
+###
+
+### Liste des Business Partners (table locale H2)
+GET {{baseUrl}}/odata/v4/ReplicatBusinessPartner/BusinessPartner
+Authorization: {{auth}}
+
+###
+
+### Business Partner par clé
+GET {{baseUrl}}/odata/v4/ReplicatBusinessPartner/BusinessPartner('1000001')
+Authorization: {{auth}}

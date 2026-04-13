@@ -1,0 +1,50 @@
+{
+  "requires": {
+    "[hybrid]": {
+      "auth": {
+        "binding": {
+          "type": "cf",
+          "apiEndpoint": "https://api.cf.us10-001.hana.ondemand.com",
+          "org": "66ad1277trial",
+          "space": "dev",
+          "instance": "cap-java-remote-api-auth",
+          "key": "cap-java-remote-api-auth-key"
+        },
+        "kind": "xsuaa-auth",
+        "vcap": {
+          "name": "auth"
+        }
+      },
+      "destination": {
+        "binding": {
+          "type": "cf",
+          "apiEndpoint": "https://api.cf.us10-001.hana.ondemand.com",
+          "org": "66ad1277trial",
+          "space": "dev",
+          "instance": "cap-java-remote-api-destination",
+          "key": "cap-java-remote-api-destination-key"
+        },
+        "kind": "destinations",
+        "vcap": {
+          "name": "destination"
+        }
+      }
+    },
+    "[local]": {
+      "destination": {
+        "binding": {
+          "type": "cf",
+          "apiEndpoint": "https://api.cf.us10-001.hana.ondemand.com",
+          "org": "66ad1277trial",
+          "space": "dev",
+          "instance": "MyDestiny",
+          "key": "MyDestiny-key"
+        },
+        "kind": "destinations",
+        "vcap": {
+          "name": "destination"
+        }
+      }
+    }
+  }
+}
