@@ -2,6 +2,16 @@
   "name": "cap-java-remote-api-cds",
   "version": "1.0.0",
   "devDependencies": {
-    "@sap/cds-dk": "^9.8.4"
+    "@sap/cds-dk": "^9.8.4",
+    "rimraf": "^5.0.5",
+    "mbt": "^1.2.29"
+  },
+  "sapux": [
+    "app/api_business_partner"
+  ],
+  "scripts": {
+    "undeploy": "cf undeploy cap-java-remote-api --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
   }
 }

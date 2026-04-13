@@ -18,6 +18,7 @@ cds:
       enabled: true                                                                 
       users:    
         alice:
+          password: alice
           roles:
             - Admin
   data-source:                              
